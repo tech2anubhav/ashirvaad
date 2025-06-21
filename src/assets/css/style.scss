@@ -1,0 +1,364 @@
+// CSS Reset
+@import url('https://fonts.googleapis.com/css2?family=Gurajada&family=Lilita+One&display=swap');
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+
+ font-family: "Gurajada", sans-serif;
+  font-size: 16px;
+  background: #fff;
+  color: #222;
+  line-height: 1.5;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+// Base SCSS Variables
+$primary-color: #FF0000;
+$secondary-color: #6c757d;
+$black:#000000;
+
+.headingFont{
+     font-family: "Lilita One", sans-serif;
+}
+
+// Base SCSS Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Mixin to generate margin utility classes for all sides
+@mixin generate-margin-utilities($start: 5, $end: 100, $step: 5) {
+  @for $i from $start through $end {
+    .mt-#{$i} { margin-top: #{$i}px; }
+    .mb-#{$i} { margin-bottom: #{$i}px; }
+    .ml-#{$i} { margin-left: #{$i}px; }
+    .mr-#{$i} { margin-right: #{$i}px; }
+  }
+}
+@mixin generate-padding-utilities($start: 5, $end: 100, $step: 5) {
+  @for $i from $start through $end {
+    .pt-#{$i} { padding-top: #{$i}px !important; }
+    .pb-#{$i} { padding-bottom: #{$i}px!important; }
+    .pl-#{$i} { padding-left: #{$i}px !important; }
+    .pr-#{$i} { padding-right: #{$i}px!important; }
+  }
+}
+// Include it in your SCSS
+@include generate-margin-utilities();
+@include generate-padding-utilities();
+     
+
+// Example usage
+body {
+  background-color: #f8f9fa;
+}
+
+.max-w-100{
+    max-width: 100%;
+}
+.max-w-80{
+    max-width: 80%;
+}
+.max-w-90{
+    max-width: 90%;
+}
+.max-w-50{
+    max-width:50%;
+}
+
+
+.me-auto{
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+.bgBorder{
+    background: url(../images/middle-bdr.png) repeat-y 0 0;
+    background-size: 100% auto;
+    min-height: calc(100vh - 100px);
+    position: relative;
+    overflow: hidden;
+    padding: 4% 4.6%;
+    max-width: 1080px;
+    margin: 0 auto;
+    @media (min-width:1200px) {
+        padding: 2% 2.5%;
+    }
+        .top-bdr{
+            position: absolute;
+            top: 0;
+            width: 100%;
+            left: 0;
+        }
+          .bottom-bdr{
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            left: 0;
+        }
+}
+
+.mainArea{
+     background: url(../images/bg.jpg) no-repeat 0 0;
+     background-size: cover;
+     background-position: bottom center;
+  
+     min-height: calc(100vh - 30px);
+     @media (min-width:768px) {
+          min-height: calc(100vh - 70px);
+     }
+
+}
+
+.btn{
+    background: $primary-color;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    position: absolute;
+    bottom: 60px;
+    padding: 6px 20px;
+    border-radius: 20px;
+    left: 0;
+    right: 0;
+    min-width: 150px;
+    display: inline-block;
+    max-width: 30%;
+    margin: 0 auto;
+   @extend.headingFont;
+    &.position-inherit{
+        position: inherit;
+    }
+}
+
+.text-center{
+    text-align: center;
+}
+
+.innerPages{
+  min-height: calc(100vh - 30px );
+  background: #FEE8C0; 
+  padding: 50px 0 0;
+
+ @media (min-width:768px) {
+          min-height: calc(100vh - 70px);
+     }
+}
+
+.p-0{
+    padding: 0 !important;
+}
+
+.loginForm{
+    max-width:80%;
+    margin: 0 auto;
+    padding: 20px;
+    @media (min-width:768px) {
+        form{
+            margin-top: 10vh;  
+        }
+       }
+    &.selectPrasad{
+        max-width: 100%;
+        width: 100%;
+    }
+       
+    h2{
+        color: #ED0000;
+        font-size: 2rem;
+        @extend.headingFont;
+        margin-bottom: 1vh;
+        font-weight: normal;
+        text-align: center;
+        line-height: normal;
+        @media (min-width:768px) {
+            font-size: 4rem;
+        }
+            &.small{
+               font-size: clamp(2rem, 5vw, 5rem);
+               color: #FF0000;  
+            }
+            &.large{
+                font-size: clamp(2.5rem, 5vw, 5rem); 
+                margin-bottom: 5vh;
+            }
+    }
+    label{
+        display: inline-block;
+        margin-bottom: 4px;
+        font-size: 1.75rem;
+         @media (min-width:768px) {
+            font-size: 3rem;
+        }
+    }
+    .formControl{
+        background: white;
+        border: none;
+        border-radius: 10px;
+        width: 100%;
+        padding: 10px ;
+    }
+    .formGroup{
+        margin-bottom: 20px;
+    }
+}
+
+.selectPrasadListing{
+    list-style: none;
+    padding: 0;
+    margin-top: 5vh;
+    width: 100%; 
+    li{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 2.5rem;
+        margin-bottom: 6vh;
+        @media (min-width:768px) {
+            font-size: 4.5rem;
+            
+        }
+        img{
+            max-width: 100%;
+        }
+        span{
+            width: 50%;
+        }
+    }
+}
+
+.selectPrasadPage{
+display: flex;
+align-items: center;
+justify-content: space-around;
+flex-direction: column;
+    
+}
+
+.recipeItems{
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+    align-items: center;
+    img{
+        cursor: pointer;
+    }
+        .chakkiImg{
+            max-width:40vw;
+        }
+        .milkImg{
+            max-width: 20vw;
+            height: auto;
+             position: absolute;
+            top: 5vh;
+            right: 0vw;
+        }
+        .soojiImg{
+            max-width: 25vw;
+            height: auto;
+            position: absolute;
+            top: 13vh;
+            left: 38vw;
+        }
+
+        
+}
+
+.sugarImg{
+            max-width: 30vw;
+           
+        }
+  .gheeImg{
+            max-width: 30vw;
+           
+        }      
+.itemsBttom{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 3vh;
+    img{
+         cursor: pointer;
+    }
+}
+
+.importBowl{
+    p{
+        font-size: 10vw;
+        text-align: center;
+        @extend.headingFont;
+        line-height: normal;
+    }
+}
+
+.photoboothPage{
+        h2{
+             color: #FF0000;
+       font-size: clamp(2rem, 5vw, 5rem);
+        @extend.headingFont;
+        margin-bottom: 1vh;
+        font-weight: normal;
+        text-align: center;
+        line-height: normal;
+        margin-top: 5vh;
+        margin-bottom: 2vh;
+        }
+
+        .photoboothOuter{
+            width: 90vh;
+            height: 90vh;
+            margin: 0 auto; 
+            max-width:96%;
+            margin-bottom: 3vh;
+            @media (max-width:920px) {
+                width: 50vh;
+                height: 50vh;
+                
+            }
+            img{
+                max-width: 100%;
+            }
+        }
+        .btn{
+            display: inline-block;
+            width: auto;
+        }
+}

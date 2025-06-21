@@ -1,13 +1,25 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
+import './assets/css/style.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import Login from './Login';
+import SelectPrasad from './SelectPrasad';
+import MakeMalpua from './MakeMalpua';
+import PrasadReady from './PrasadReady';
+import FinalPage from './FinalPage';
+import PhotoBooth from './PhotoBooth';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    {/* <App /> */}
+    {/* <Login/> */}
+    {/* <SelectPrasad/> */}
+    {/* <MakeMalpua/> */}
+    {/* <PrasadReady/> */}
+    {/* <FinalPage/> */}
+    <PhotoBooth/>
   </React.StrictMode>
 );
 
